@@ -57,7 +57,7 @@
             <p class="kicker">Software engineer, Spain</p>
             <h1>Reliable systems at work.<br><strong>Chaotic</strong> systems at play.</h1>
             <p class="lead">
-                Four-plus years building and supporting business software with <strong>.NET</strong> Technologies, from data migrations to performance tuning.
+                4+ years building and supporting enterprise applications and data integration with <strong>.NET</strong> Technologies.
                 In my free time I make games while exploring new tools.
             </p>
             <p>
@@ -76,9 +76,9 @@
             </div>
 
             <div class="cards">
-                <article class="card" data-category="software">
-                    <div class="art art-1">
-                        <img src="./images/certprep.webp" alt="Screenshot of the CertPrep application" />
+                <article class="card featured" data-category="software">
+                    <div class="art contain art-1">
+                        <img src="./images/certprep.webp" alt="Screenshot of the CertPrep application" data-fallback="CertPrep exam preparation interface" decoding="async" loading="lazy"/>
                     </div>
                     <div class="card-body">
                         <p class="meta">C#, Blazor, Azure</p>
@@ -141,38 +141,77 @@
             </div>
         </section>
 
-        <section class="wrap section" id="experience" aria-labelledby="exp-title">
-            <div class="section-head">
-                <h2 id="exp-title">Experience</h2>
-            </div>
-            <ul class="rows">
-                <li class="row" data-area="enterprise">
-                    <time class="when">Apr 2025 - now</time>
-                    <div><strong>Software Support Engineer</strong><span>High Edge Software</span></div>
-                    <div class="tags"><span>.NET</span><span>DevExpress XAF</span><span>Blazor</span><span>EF</span></div>
-                </li>
-                <li class="row" data-area="games">
-                    <time class="when">Mar 2024 - Apr 2025</time>
-                    <div><strong>Independent Developer</strong><span>Self-employed</span></div>
-                    <div class="tags"><span>Unity</span><span>Godot</span><span>HLSL</span></div>
-                </li>
-                <li class="row" data-area="enterprise">
-                    <time class="when">Jun 2023 - Mar 2024</time>
-                    <div><strong>Systems Technician</strong><span>Ghenova Digital</span></div>
-                    <div class="tags"><span>C++</span><span>Qt</span></div>
-                </li>
-                <li class="row" data-area="enterprise">
-                    <time class="when">Sep 2022 - May 2023</time>
-                    <div><strong>Software Developer</strong><span>Copperleaf Technologies</span></div>
-                    <div class="tags"><span>.NET</span><span>React</span></div>
-                </li>
-                <li class="row" data-area="enterprise">
-                    <time class="when">Jan 2021 - Aug 2022</time>
-                    <div><strong>Software Development Engineer</strong><span>Solera Holdings</span></div>
-                    <div class="tags"><span>C#</span><span>SQL Server</span><span>Azure</span><span>ETL</span></div>
-                </li>
-            </ul>
-        </section>
+            <section aria-labelledby="exp-title" class="wrap section" id="experience">
+                <div class="section-head">
+                    <h2 id="exp-title">Experience</h2>
+                </div>
+                <ul class="rows">
+                    <li class="row">
+                        <div class="when"><time datetime="2025-04">Apr 2025</time> - July 2026</div>
+                        <div>
+                            <strong>Software Support Engineer</strong><span>High Edge Software</span>
+                            <p class="job-description">
+                                Investigated complex architectural and performance issues in enterprise .NET
+                                applications using XAF, Blazor and EF Core.
+                            </p>
+                        </div>
+                        <div class="tags">
+                            <span>.NET</span><span>DevExpress XAF</span><span>Blazor</span><span>EF</span>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <div class="when">
+                            <time datetime="2024-03">Mar 2024</time> - <time datetime="2025-04">Apr 2025</time>
+                        </div>
+                        <div>
+                            <strong>Independent Developer</strong><span>Self-employed</span>
+                            <p class="job-description">
+                                Developed independent games with procedural generation, online leaderboards and custom
+                                shaders.
+                            </p>
+                        </div>
+                        <div class="tags"><span>Unity</span><span>Godot</span><span>HLSL</span></div>
+                    </li>
+                    <li class="row">
+                        <div class="when">
+                            <time datetime="2023-06">Jun 2023</time> - <time datetime="2024-03">Mar 2024</time>
+                        </div>
+                        <div>
+                            <strong>Systems Technician</strong><span>Ghenova Digital</span>
+                            <p class="job-description">
+                                Maintained and extended naval combat software in a regulated engineering environment.
+                            </p>
+                        </div>
+                        <div class="tags"><span>C++</span><span>Qt</span></div>
+                    </li>
+                    <li class="row">
+                        <div class="when">
+                            <time datetime="2022-09">Sep 2022</time> - <time datetime="2023-05">May 2023</time>
+                        </div>
+                        <div>
+                            <strong>Software Developer</strong><span>Copperleaf Technologies</span>
+                            <p class="job-description">
+                                Developed enterprise asset management features and tailored product demos, contributing
+                                to a new account win.
+                            </p>
+                        </div>
+                        <div class="tags"><span>.NET</span><span>React</span></div>
+                    </li>
+                    <li class="row">
+                        <div class="when">
+                            <time datetime="2021-01">Jan 2021</time> - <time datetime="2022-08">Aug 2022</time>
+                        </div>
+                        <div>
+                            <strong>Software Development Engineer</strong><span>Solera Holdings</span>
+                            <p class="job-description">
+                                Implemented SQL Server data migrations, enterprise web applications and Azure
+                                integrations.
+                            </p>
+                        </div>
+                        <div class="tags"><span>C#</span><span>SQL Server</span><span>Azure</span><span>ETL</span></div>
+                    </li>
+                </ul>
+            </section>
 
         <section class="wrap section" id="stack" aria-labelledby="stack-title">
             <div class="section-head">
@@ -182,17 +221,16 @@
                 <div>
                     <h3>Daily</h3>
                     <div class="tags">
-                        <span data-area="enterprise">C#</span><span data-area="enterprise">.NET 8–10</span
-                        ><span data-area="enterprise">EF Core</span><span data-area="enterprise">Blazor</span
-                        ><span data-area="enterprise">SQL Server</span><span>Git</span>
+                        <span>C#</span><span>.NET 8-10</span><span>EF Core</span><span>Blazor</span>
+                        <span>SQL Server</span><span>Git</span>
                     </div>
                 </div>
                 <div>
                     <h3>Worked with</h3>
                     <div class="tags">
-                        <span data-area="enterprise">React</span><span data-area="enterprise">Azure</span
-                        ><span>MongoDB</span><span data-area="games">Unity</span><span data-area="games">Godot 4</span
-                        ><span data-area="enterprise">C++ / Qt</span><span>Python</span>
+                        <span>React</span><span>Azure</span>
+                        <span>MongoDB</span><span>Unity</span><span>Godot 4</span>
+                        <span>C++ / Qt</span><span>Python</span>
                     </div>
                 </div>
                 <div>

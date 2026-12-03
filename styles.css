@@ -269,6 +269,7 @@ body[data-focus="games"] [data-area="enterprise"] {
     border-radius: 6px;
     overflow: hidden;
 }
+
 .art {
     height: 200px;
     display: flex;
@@ -278,10 +279,16 @@ body[data-focus="games"] [data-area="enterprise"] {
     color: #f6f3ee;
     background: #17433f;
 }
+
+.art.contain img {
+    object-fit: contain;
+}
+
 .art img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 .art-2 {
     background: #dea60d;
@@ -289,6 +296,19 @@ body[data-focus="games"] [data-area="enterprise"] {
 .art-3 {
     background: #3a2c18;
 }
+
+.card.featured {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    border-color: var(--accent);
+}
+
+.card.featured .art {
+    aspect-ratio: auto;
+    min-height: 480px;
+}
+
 .card-body {
     display: flex;
     flex: 1;
@@ -467,6 +487,12 @@ body[data-focus="games"] [data-area="enterprise"] {
 }
 [data-status="prerelease"] {
     --status-color: #a78bfa;
+}
+
+.job-description {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--muted);
 }
 
 /* Mobile */
