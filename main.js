@@ -40,7 +40,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeMenu();
 });
 
-/* Enterprise / Games highlight */
+/* Enterprise / Games highlight *
 const switchButtons = document.querySelectorAll(".switch button");
 switchButtons.forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -48,6 +48,7 @@ switchButtons.forEach((btn) =>
         switchButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     })
 );
+/**/
 
 /* Highlight the nav link of the section in view */
 const links = [...nav.querySelectorAll('a[href^="#"]')];
@@ -70,3 +71,16 @@ links.forEach((a) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const filterButtons = document.querySelectorAll(".filter button");
+const projectCards = document.querySelectorAll("#work .card");
+
+filterButtons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        projectCards.forEach((card) => {
+            card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+    })
+);

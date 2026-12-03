@@ -415,6 +415,60 @@ body[data-focus="games"] [data-area="enterprise"] {
     font-size: 13px;
 }
 
+.filter {
+    display: flex;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    padding: 3px;
+}
+.filter button {
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.filter button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* Necesario: .card usa display:flex, que anula el atributo hidden */
+[hidden] {
+    display: none !important;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status:before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--status-color, #888);
+}
+
+[data-status="development"] {
+    --status-color: #3b82f6;
+}
+[data-status="published"] {
+    --status-color: #22c55e;
+}
+[data-status="paused"] {
+    --status-color: #f59e0b;
+}
+[data-status="prerelease"] {
+    --status-color: #a78bfa;
+}
+
 /* Mobile */
 @media (max-width: 640px) {
     .menu {

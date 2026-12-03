@@ -1,29 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <title>FULL_NAME | .NET Software Engineer</title>
+    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FULL_NAME | .NET Software Engineer</title>
-    <meta name="description" content=".NET software engineer building enterprise software, and games on the side. Portfolio, experience and independent projects." />
-    <meta property="og:title" content="anon | .NET Software Engineer" />
+    <meta name="description" content=".NET Software Engineer specializing in backend for enterprise applications, Azure and game dev." />
+    <meta property="og:title" content="FULL_NAME | .NET Software Engineer" />
     <meta property="og:description" content="Enterprise .NET by day. Games on my own time." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#512BD4" />
+    
+    <meta property="og:url" content="https://your-domain.dev/">
+    <meta property="og:image" content="https://your-domain.dev/images/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="canonical" href="https://your-domain.dev/">
+
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23512BD4'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3Ea%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="styles.css" />
+
     <!-- Apply the saved theme before first paint (avoids a flash) -->
     <script>
         try {
             var t = localStorage.getItem("theme");
-            if (t) document.documentElement.dataset.theme = t;
+            if (t) {
+                document.documentElement.dataset.theme = t;
+            } 
         } catch (e) {}
     </script>
     <script src="main.js" defer></script>
 </head>
-<body data-focus="enterprise">
+
+<body data-focus="test">
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="topbar">
@@ -43,86 +55,85 @@
     <main id="main">
         <section class="wrap hero" id="top">
             <p class="kicker">Software engineer, Spain</p>
-            <h1>Enterprise .NET by day. <strong>Games</strong> on my own time.</h1>
-            <p class="lead" data-show="enterprise">
-                Four-plus years building and supporting business software with C#, Blazor and DevExpress XAF, from data migrations to performance tuning.
-            </p>
-            <p class="lead" data-show="games">
-                Independent games built with Unity and Godot: procedural levels, custom shaders and arithmetic puzzles. Usually exploring new technologies.
-            </p>
-            <p>
-                <div class="hero-actions">
-                    <div class="switch" role="group" aria-label="Highlight">
-                        <button type="button" data-focus="enterprise" aria-pressed="true">Enterprise</button>
-                        <button type="button" data-focus="games" aria-pressed="false">Games</button>
-                    </div>
-                    <a class="btn primary" href="mailto:website_email">Get in touch</a>
-                </div>
-            </p>
+            <h1>Reliable systems at work.<br><strong>Chaotic</strong> systems at play.</h1>
+            <p class="lead" data-show="enterprise">Four-plus years building and supporting business software with C#, Blazor and DevExpress XAF, from data migrations to performance tuning.</p>
+            <p class="lead" data-show="games"> Independent games built with Unity and Godot: procedural levels, custom shaders and arithmetic puzzles. Usually exploring new technologies.</p>
+            <p> <a class="btn primary" href="mailto:website_email">Get in touch</a> </p>
         </section>
 
         <section class="wrap section" id="work" aria-labelledby="work-title">
             <div class="section-head">
                 <h2 id="work-title">Selected work</h2>
-                <p>Independent projects</p>
+                <div class="filter" role="group" aria-label="Filter projects">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="software" aria-pressed="false">Software</button>
+                    <button type="button" data-filter="games" aria-pressed="false">Games</button>
+                </div>
             </div>
 
-            <div data-show="enterprise">
-              <div class="cards">
-                  <!-- Replace each .art content with <img src="..." alt="..."> when you have screenshots -->
-                  <article class="card">
-                      <div class="art art-1" role="img" aria-label="Flip Rush screenshot placeholder"><img src="./images/certprep.webp" alt="screenshot of the certprep application"></div>
-                      <div class="card-body">
-                          <p class="meta">C#, Blazor, Azure</p>
-                          <h3>CertPrep project</h3>
-                          <p>A cross-platform exam preparation application for creating, importing, and practicing with customizable question banks.</p>
-                          <p>Status: In development</p>
-                      </div>
-                  </article>
-                  <article class="card">
-                      <div class="art art-2" role="img" aria-label="PIMAL Project"><img src="./images/pimal_blueprint.webp" alt="screenshot of the blueprint for pimal project"></div>
-                      <div class="card-body">
-                          <p class="meta">C#, MAUI</p>
-                          <h3>PIMAL Project</h3>
-                          <p>A mobile app helping caregivers manage medication schedules and track supplies.</p>
-                          <p>Status: On hold</p>
-                      </div>
-                  </article>
-              </div>
-            </div>
+            <div class="cards">
+                <article class="card" data-category="software">
+                    <div class="art art-1">
+                        <img src="./images/certprep.webp" alt="Screenshot of the CertPrep application" />
+                    </div>
+                    <div class="card-body">
+                        <p class="meta">C#, Blazor, Azure</p>
+                        <h3>CertPrep project</h3>
+                        <p>A cross-platform exam preparation application for creating, importing, and practicing with customizable question banks.</p>
+                        <span class="status" data-status="development">Status: In development</span>
+                    </div>
+                </article>
 
-            <div data-show="games">
-              <div class="cards">
-                  <!-- Replace each .art content with <img src="..." alt="..."> when you have screenshots -->
-                  <article class="card">
-                      <div class="art art-1" role="img" aria-label="Flip Rush screenshot placeholder"><img src="./images/flip_rush.webp" alt="screenshot of the game flip rush"></div>
-                      <div class="card-body">
-                          <p class="meta">C#, Unity, HLSL</p>
-                          <h3>Flip Rush</h3>
-                          <p>Android game with seeded procedural levels, online leaderboards and custom shaders.</p>
-                          <p>Status: Pre-release</p>
-                          <a href="https://www.youtube.com/@youtube_channel" target="_blank" rel="noopener noreferrer">Watch the devlogs ↗</a>
-                      </div>
-                  </article>
-                  <article class="card">
-                      <div class="art art-2" role="img" aria-label="MathGrid Challenge screenshot placeholder"><img src="./images/mathgrid_challenge.webp" alt="screenshot of the game math grid challenge"></div>
-                      <div class="card-body">
-                          <p class="meta">Godot 4, GDScript</p>
-                          <h3>MathGrid Challenge</h3>
-                          <p>Browser-based arithmetic puzzle game, published on itch.io.</p>
-                          <a href="https://itch_io_profile.itch.io/mathgrid-challenge" target="_blank" rel="noopener noreferrer">Play the game ↗</a>
-                      </div>
-                  </article>
-                  <article class="card">
-                      <div class="art art-3" role="img" aria-label="Maze Generator screenshot placeholder"><img src="./images/maze_generator.webp" alt="screenshot of a generated mazed"></div>
-                      <div class="card-body">
-                          <p class="meta">C#, Unity</p>
-                          <h3>Maze Generator</h3>
-                          <p>Open-source procedural maze generator built on graph algorithms.</p>
-                          <a href="https://github.com/github_profile/MazeGenerator/" target="_blank" rel="noopener noreferrer">View the source ↗</a>
-                      </div>
-                  </article>
-              </div>
+                <article class="card" data-category="software">
+                    <div class="art art-2">
+                        <img src="./images/pimal_blueprint.webp" alt="Blueprint of the PIMAL project" />
+                    </div>
+                    <div class="card-body">
+                        <p class="meta">C#, MAUI</p>
+                        <h3>PIMAL Project</h3>
+                        <p>A mobile app helping caregivers manage medication schedules and track supplies.</p>
+                        <span class="status" data-status="paused">Status: On hold</span>
+                    </div>
+                </article>
+
+                <article class="card" data-category="games">
+                    <div class="art art-1">
+                        <img src="./images/flip_rush.webp" alt="Screenshot of the game Flip Rush" />
+                    </div>
+                    <div class="card-body">
+                        <p class="meta">C#, Unity, HLSL</p>
+                        <h3>Flip Rush</h3>
+                        <p>Android game with seeded procedural levels, online leaderboards and custom shaders.</p>
+                        <span class="status" data-status="prerelease">Status: Pre-release</span>
+                        <a href="https://www.youtube.com/@youtube_channel" target="_blank" rel="noopener noreferrer">Watch the devlogs ↗</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="games">
+                    <div class="art art-2">
+                        <img src="./images/mathgrid_challenge.webp" alt="Screenshot of the game MathGrid Challenge" />
+                    </div>
+                    <div class="card-body">
+                        <p class="meta">Godot 4, GDScript</p>
+                        <h3>MathGrid Challenge</h3>
+                        <p>Browser-based arithmetic puzzle game, published on itch.io.</p>
+                        <span class="status" data-status="published">Published</span>
+                        <a href="https://itch_io_profile.itch.io/mathgrid-challenge" target="_blank" rel="noopener noreferrer">Play the game ↗</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="games">
+                    <div class="art art-3">
+                        <img src="./images/maze_generator.webp" alt="Screenshot of a generated maze" />
+                    </div>
+                    <div class="card-body">
+                        <p class="meta">C#, Unity</p>
+                        <h3>Maze Generator</h3>
+                        <p>Open-source procedural maze generator built on graph algorithms.</p>
+                        <span class="status" data-status="published">Open source</span>
+                        <a href="https://github.com/github_profile/MazeGenerator/" target="_blank" rel="noopener noreferrer">View the source ↗</a>
+                    </div>
+                </article>
             </div>
         </section>
 
