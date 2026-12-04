@@ -65,3 +65,40 @@ filters.addEventListener("click", event => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+/* Scroll reveal */
+function initScrollReveal() {
+    if (
+        !("IntersectionObserver" in window) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    const elements = document.querySelectorAll("[data-reveal]");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+
+            target.classList.add("visible");
+            observer.unobserve(target);
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    elements.forEach(element => {
+        const animation = element.dataset.reveal;
+
+        element.classList.add("reveal");
+
+        if (animation) {
+            element.classList.add(`reveal-${animation}`);
+        }
+
+        observer.observe(element);
+    });
+}
+
+initScrollReveal();
