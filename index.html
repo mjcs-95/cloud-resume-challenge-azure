@@ -10,287 +10,251 @@
     <meta property="og:description" content="Enterprise .NET by day. Games on my own time." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#512BD4" />
-    
+
     <meta property="og:url" content="https://your-domain.dev/">
     <meta property="og:image" content="https://your-domain.dev/images/og-cover.png">
     <meta name="twitter:card" content="summary_large_image">
-    
+
     <link rel="canonical" href="https://your-domain.dev/">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23512BD4'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3Ea%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Apply the saved theme before first paint (avoids a flash) -->
-    <script>
-        try {
-            var t = localStorage.getItem("theme");
-            if (t) {
-                document.documentElement.dataset.theme = t;
-            } 
-        } catch (e) {}
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css">
     <script src="main.js" defer></script>
 </head>
 
-<body data-focus="test">
+<body>
     <a class="skip" href="#main">Skip to content</a>
-
     <header class="topbar">
-        <div class="wrap bar">
+        <div class="wrap nav">
             <a class="brand" href="#top">anon<span>.</span>dev</a>
-            <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
             <nav id="nav" aria-label="Main navigation">
                 <a href="#work">Work</a>
                 <a href="#experience">Experience</a>
                 <a href="#stack">Stack</a>
+                <a href="#education">Education</a>
                 <a href="#contact">Contact</a>
-                <button class="theme" id="theme" type="button" aria-label="Switch theme">Theme</button>
             </nav>
+            <button id="theme" class="theme" type="button" aria-label="Switch theme">Light</button>
         </div>
     </header>
-
-    <main id="main">
-        <section class="wrap hero reveal visible" id="top">
-            <p class="kicker">Software engineer, Spain</p>
-            <h1>Reliable systems at work.<br><strong>Chaotic</strong> systems at play.</h1>
-            <p class="lead">
-                4+ years building and supporting enterprise applications and data integration with <strong>.NET</strong> Technologies.
-                In my free time I make games while exploring new tools.
-            </p>
-            <p>
-                <a class="btn primary" href="mailto:website_email">Get in touch</a>
-            </p>
-        </section>
-
-        <section class="wrap section reveal visible" id="work" aria-labelledby="work-title">
-            <div class="section-head">
-                <h2 id="work-title">Selected work</h2>
-                <div class="filter" role="group" aria-label="Filter projects">
-                    <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="software" aria-pressed="false">Software</button>
-                    <button type="button" data-filter="games" aria-pressed="false">Games</button>
+    
+    <main id="main" class="wrap">
+        <div class="intro-grid" id="top">
+            <section class="hero reveal" aria-labelledby="intro-title">
+                <p class="eyebrow"><span class="dot"></span> SOFTWARE ENGINEERING  & GAME DEVELOPMENT· BASED IN SPAIN</p>
+                <h1 id="intro-title">Reliable systems at work.<br><em>Chaotic</em> systems at play.</h1>
+                <p class="intro">4+ years building and supporting enterprise applications and data integrations with <span class="accent"><strong>.NET</strong></span>. Making games and exploring new tools in my free time.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#contact">
+                        Get in touch
+                    </a>
+                    <a class="text-link"href="#experience">
+                        Explore experience <span aria-hidden="true">↓</span>
+                    </a>
                 </div>
-            </div>
-
-            <div class="cards">
-                <article class="card featured" data-category="software">
-                    <div class="art contain art-1">
-                        <img src="./images/certprep.webp" alt="Screenshot of the CertPrep application" data-fallback="CertPrep exam preparation interface" decoding="async" loading="lazy"/>
-                    </div>
-                    <div class="card-body">
-                        <span class="status" data-status="development">Status: In development</span>
-                        <p class="meta">C#, Blazor, Azure</p>
-                        <h3>CertPrep project</h3>
-                        <p>A cross-platform exam preparation application for creating, importing, and practicing with customizable question banks.</p>
-                    </div>
-                </article>
-
-                <article class="card" data-category="software">
-                    <div class="art art-2">
-                        <img src="./images/pimal_blueprint.webp" alt="Blueprint of the PIMAL project" />
-                    </div>
-                    <div class="card-body">
-                        <span class="status" data-status="paused">Status: On hold</span>
-                        <p class="meta">C#, MAUI</p>
-                        <h3>PIMAL Project</h3>
-                        <p>A mobile app helping caregivers manage medication schedules and track supplies.</p>
-                    </div>
-                </article>
-
-                <article class="card" data-category="games">
-                    <div class="art art-1">
-                        <img src="./images/flip_rush.webp" alt="Screenshot of the game Flip Rush" />
-                    </div>
-                    <div class="card-body">
-                        <span class="status" data-status="prerelease">Status: Pre-release</span>
-                        <p class="meta">C#, Unity, HLSL</p>
-                        <h3>Flip Rush</h3>
-                        <p>Android game with seeded procedural levels, online leaderboards and custom shaders.</p>
-                        <a href="https://www.youtube.com/@youtube_channel" target="_blank" rel="noopener noreferrer">Watch the devlogs ↗</a>
-                    </div>
-                </article>
-
-                <article class="card" data-category="games">
-                    <div class="art art-2">
-                        <img src="./images/mathgrid_challenge.webp" alt="Screenshot of the game MathGrid Challenge" />
-                    </div>
-                    <div class="card-body">
-                        <span class="status" data-status="published">Published</span>
-                        <p class="meta">Godot 4, GDScript</p>
-                        <h3>MathGrid Challenge</h3>
-                        <p>Browser-based arithmetic puzzle game, published on itch.io.</p>
-                        <a href="https://itch_io_profile.itch.io/mathgrid-challenge" target="_blank" rel="noopener noreferrer">Play the game ↗</a>
-                    </div>
-                </article>
-
-                <article class="card" data-category="games">
-                    <div class="art art-3">
-                        <img src="./images/maze_generator.webp" alt="Screenshot of a generated maze" />
-                    </div>
-                    <div class="card-body">
-                        <span class="status" data-status="published">Open source</span>
-                        <p class="meta">C#, Unity</p>
-                        <h3>Maze Generator</h3>
-                        <p>Open-source procedural maze generator built on graph algorithms.</p>
-                        <a href="https://github.com/github_profile/MazeGenerator/" target="_blank" rel="noopener noreferrer">View the source ↗</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section aria-labelledby="exp-title" class="wrap section" id="experience" data-reveal="up">
-            <div class="section-head">
-                <h2 id="exp-title">Experience</h2>
-            </div>
-            <ul class="rows">
-                <li class="row">
-                    <div class="when"><time datetime="2025-04">Apr 2025</time> - July 2026</div>
+            </section>
+            
+            <aside class="project-panel reveal" id="work" aria-labelledby="work-title">
+                <div class="panel-heading">
                     <div>
-                        <strong>Software Support Engineer</strong><span>High Edge Software</span>
-                        <p class="job-description">
-                            Investigated complex architectural and performance issues in enterprise .NET
-                            applications using XAF, Blazor and EF Core.
-                        </p>
+                        <p class="eyebrow accent">A LITTLE OF BOTH WORLDS</p>
+                        <h2 id="work-title">Selected work<span class="accent">.</span></h2>
                     </div>
-                    <div class="tags">
-                        <span>.NET</span><span>DevExpress XAF</span><span>Blazor</span><span>EF</span>
+                    <span class="project-count">05 PROJECTS</span>
+                </div>
+                <div class="switcher" role="group" aria-label="Project category">
+                    <button type="button" data-category="games" aria-pressed="true">Games <span>03</span></button>
+                    <button type="button" data-category="software" aria-pressed="false">Software <span>02</span></button></div>
+                <div class="project-stage">
+                    <div class="project-group" data-group="games">
+                        <article class="project"><img src="images/flip_rush.webp" alt="Flip Rush game screenshot">
+                            <div>
+                                <p class="project-meta" >UNITY · C# · HLSL</p>
+                                <h3><a rel="noopener noreferrer" href="https://www.youtube.com/@youtube_channel">Flip Rush</a></h3>
+                                <p>Procedural Android game with online leaderboards and custom shaders.</p>
+                                <span class="status" data-status="prerelease">PRE-RELEASE</span>
+                            </div>
+                        </article>
+                        <article class="project">
+                            <img src="images/mathgrid_challenge.webp" alt="MathGrid Challenge game screenshot">
+                            <div>
+                                <p class="project-meta">GODOT · GDSCRIPT</p>
+                                <h3><a rel="noopener noreferrer" href="https://itch_io_profile.itch.io/mathgrid-challenge">MathGrid Challenge</a>
+                                </h3>
+                                <p>Browser-based arithmetic puzzle game.</p>
+                                <span class="status" data-status="published">PUBLISHED</span>
+                            </div>
+                        </article>
+                        <article class="project"><img src="images/maze_generator.webp" alt="Generated maze">
+                            <div>
+                                <p class="project-meta">UNITY · C#</p>
+                                <h3><a rel="noopener noreferrer" href="https://github.com/github_profile/MazeGenerator/">Maze Generator</a></h3>
+                                <p>Procedural maze generation using graph algorithms.</p>
+                                <span class="status" data-status="published">OPEN SOURCE</span>
+                            </div>
+                        </article>
                     </div>
-                </li>
-                <li class="row">
-                    <div class="when">
-                        <time datetime="2024-03">Mar 2024</time> - <time datetime="2025-04">Apr 2025</time>
-                    </div>
-                    <div>
-                        <strong>Independent Developer</strong><span>Self-employed</span>
-                        <p class="job-description">
-                            Developed independent games with procedural generation, online leaderboards and custom
-                            shaders.
-                        </p>
-                    </div>
-                    <div class="tags"><span>Unity</span><span>Godot</span><span>HLSL</span></div>
-                </li>
-                <li class="row">
-                    <div class="when">
-                        <time datetime="2023-06">Jun 2023</time> - <time datetime="2024-03">Mar 2024</time>
-                    </div>
-                    <div>
-                        <strong>Systems Technician</strong><span>Ghenova Digital</span>
-                        <p class="job-description">
-                            Maintained and extended naval combat software in a regulated engineering environment.
-                        </p>
-                    </div>
-                    <div class="tags"><span>C++</span><span>Qt</span></div>
-                </li>
-                <li class="row">
-                    <div class="when">
-                        <time datetime="2022-09">Sep 2022</time> - <time datetime="2023-05">May 2023</time>
-                    </div>
-                    <div>
-                        <strong>Software Developer</strong><span>Copperleaf Technologies</span>
-                        <p class="job-description">
-                            Developed enterprise asset management features and tailored product demos, contributing
-                            to a new account win.
-                        </p>
-                    </div>
-                    <div class="tags"><span>.NET</span><span>React</span></div>
-                </li>
-                <li class="row">
-                    <div class="when">
-                        <time datetime="2021-01">Jan 2021</time> - <time datetime="2022-08">Aug 2022</time>
-                    </div>
-                    <div>
-                        <strong>Software Development Engineer</strong><span>Solera Holdings</span>
-                        <p class="job-description">
-                            Implemented SQL Server data migrations, enterprise web applications and Azure
-                            integrations.
-                        </p>
-                    </div>
-                    <div class="tags"><span>C#</span><span>SQL Server</span><span>Azure</span><span>ETL</span></div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="wrap section" id="stack" aria-labelledby="stack-title" data-reveal="up">
-            <div class="section-head">
-                <h2 id="stack-title">Stack</h2>
-            </div>
-            <div class="stack-grid">
-                <div>
-                    <h3>Methodologies</h3>
-                    <div class="tags">
-                        <span>SOLID</span><span>TDD</span><span>SDD</span>
-                        <span>Git</span><span>Design patterns</span><span>Jira</span>
+                    <div class="project-group" data-group="software" hidden>
+                        <article class="project"><img src="images/certprep.webp" alt="CertPrep application screenshot">
+                            <div>
+                                <p class="project-meta">C# · BLAZOR · AZURE</p>
+                                <h3>CertPrep</h3>
+                                <p>Cross-platform exam preparation with customizable question banks.</p>
+                                <span class="status" data-status="development">IN DEVELOPMENT</span>
+                            </div>
+                        </article>
+                        <article class="project"><img src="images/pimal_blueprint.webp" alt="PIMAL project blueprint">
+                            <div>
+                                <p class="project-meta">C# · MAUI</p>
+                                <h3>PIMAL</h3>
+                                <p>Medication schedules and supply tracking for caregivers.</p>
+                                <span class="status muted" data-status="paused">ON HOLD</span>
+                            </div>
+                        </article>
                     </div>
                 </div>
+                <div class="panel-footer">A selection of things I’ve built <span>✳</span></div>
+            </aside>
+        </div>
+        
+        <section class="career section reveal" id="experience">
+            <div class="section-title">
                 <div>
-                    <h3>Backend & application development</h3>
-                    <div class="tags">
-                        <span>C#</span><span>.NET 8-10</span><span>EF Core</span>
-                        <span>Blazor</span><span>Git</span>
-                    </div>
+                    <p class="eyebrow accent">THE TOOLKIT & THE JOURNEY</p>
+                    <h2>Experience <em>&</em> stack<span class="accent">.</span></h2>
                 </div>
-                <div>
-                    <h3>Cloud & data</h3>
-                    <div class="tags">
-                        <span>Azure</span><span>SQL Server</span>
-                        <span>MongoDB</span><span>REST APIs</span>
+                <p>Building, learning, and solving problems across software and games.</p>
+            </div>
+            <div class="career-grid">
+                <div class="experience">
+                    <div class="subhead">
+                        <h3>Experience</h3><span>2021 — 2026</span>
                     </div>
+                    <article class="job">
+                        <div class="date">APR 2025 — JUL 2026</div>
+                        <div>
+                            <h4>Software Support Engineer</h4>
+                            <p class="company">High Edge Software</p>
+                            <p>Investigated architecture and performance issues in enterprise .NET applications.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="date">MAR 2024 — APR 2025</div>
+                        <div>
+                            <h4>Independent Developer</h4>
+                            <p class="company">Self-employed</p>
+                            <p>Built games with procedural generation, leaderboards and custom shaders.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="date">JUN 2023 — MAR 2024</div>
+                        <div>
+                            <h4>Systems Technician</h4>
+                            <p class="company">Ghenova Digital</p>
+                            <p>Maintained and extended naval combat software.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="date">SEP 2022 — MAY 2023</div>
+                        <div>
+                            <h4>Software Developer</h4>
+                            <p class="company">Copperleaf Technologies</p>
+                            <p>Developed enterprise asset management features and product demos.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="date">JAN 2021 — AUG 2022</div>
+                        <div>
+                            <h4>Software Development Engineer</h4>
+                            <p class="company">Solera Holdings</p>
+                            <p>Built data migrations, web applications and Azure integrations.</p>
+                        </div>
+                    </article>
                 </div>
-                <div>
-                    <h3>Previously I have worked with</h3>
-                    <div class="tags">
-                        <span>React</span><span>Unity</span><span>Godot 4</span>
-                        <span>C++</span><span>Qt</span><span>Python</span><span>Java</span>
+                <div class="stack" id="stack">
+                    <div class="subhead">
+                        <h3>Stack</h3><span>TOOLS OF THE TRADE</span>
+                    </div>
+                    <div class="stack-group">
+                        <h4>BACKEND & APPLICATIONS</h4>
+                        <div class="tags">
+                            <span>C#</span><span>.NET 8–10</span><span>EF Core</span><span>Blazor</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <h4>CLOUD & DATA</h4>
+                        <div class="tags">
+                            <span>Azure</span><span>SQL Server</span><span>MongoDB</span><span>REST APIs</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <h4>METHODOLOGIES</h4>
+                        <div class="tags">
+                            <span>SOLID</span><span>TDD</span><span>SDD</span><span>Git</span>
+                            <span>Design patterns</span><span>Jira</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <h4>ALSO WORKED WITH</h4>
+                        <div class="tags">
+                            <span>Unity</span><span>Godot 4</span><span>React</span><span>C++</span><span>Qt</span>
+                            <span>Python</span><span>Java</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        <section aria-labelledby="education-title" class="wrap section" id="education" data-reveal="up">
-            <div class="section-head"><h2 id="education-title">Certifications &amp; education</h2></div>
-            <div class="credentials plain">
+        
+        <section class="section credentials reveal" id="education">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow accent">ALWAYS LEARNING</p>
+                    <h2>Certifications <em>&</em> education<span class="accent">.</span></h2>
+                </div>
+            </div>
+            <div class="credential-grid">
                 <article>
-                    <h3><a href="https://learn.microsoft.com/en-us/users/aaaa/credentials/de9192e40a31dc64">AZ-900</a></h3>
-                    <span class="meta">Microsoft · NOV 2026</span>
+                    <h3><a rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/users/aaaa/credentials/de9192e40a31dc64">AZ-900</a></h3>
+                    <p>MICROSOFT · NOV 2026</p>
                 </article>
                 <article>
-                    <h3><a href="https://certificados.eoi.es/eoi/cve/aaaa">Applied Generative AI</a></h3>
-                    <span class="meta">ESCUELA DE ORGANIZACIÓN INDUSTRIAL · 247h · JUL 2024</span>
+                    <h3><a rel="noopener noreferrer" href="https://certificados.eoi.es/eoi/cve/aaaa">Applied Generative AI</a></h3>
+                    <p>EOI · 247 HOURS · JUL 2024</p>
                 </article>
                 <article>
-                    <h3><a href="https://www.coursera.org/account/accomplishments/specialization/aaaa">Deep Learning Specialization</a></h3>
-                    <span class="meta">Andrew Ng · 130h · JAN 2021</span>
+                    <h3><a rel="noopener noreferrer" href="https://www.coursera.org/account/accomplishments/specialization/aaaa">Deep Learning Specialization</a></h3>
+                    <p>ANDREW NG · 130 HOURS · JAN 2021</p>
                 </article>
                 <article>
                     <h3>BSc in Computer Science</h3>
-                    <span class="meta">University of Cádiz · MAY 2020</span>
+                    <p>UNIVERSITY OF CÁDIZ · MAY 2020</p>
                 </article>
             </div>
         </section>
 
-        <section class="wrap section" id="contact" aria-labelledby="contact-title" data-reveal="up">
-            <div class="contact">
-                <div>
-                    <h2 id="contact-title">Let's build together.</h2>
-                    <p>Jerez de la Frontera.</p>
-                </div>
-                <div class="hero-actions">
-                    <a class="btn light" href="mailto:website_email">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <section class="contact reveal" id="contact">
+            <div>
+                <p class="eyebrow accent">HAVE SOMETHING IN MIND?</p>
+                <h2>Let's build <em>together.</em></h2>
+                <p>Jerez de la Frontera, Spain.</p>
+            </div>
+            <div class="contact-links">
+                <a rel="noopener noreferrer" href="mailto:website_email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                         <rect x="3" y="5" width="18" height="14" rx="2" />
                         <path d="m3 7 9 6 9-6" />
-                      </svg>
-                    </a>
-                    <a class="btn ghost" href="https://www.linkedin.com/in/linkedinprofile" target="_blank" rel="noopener noreferrer">
-                      <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    </svg>
+                </a>
+                <a rel="noopener noreferrer" href="https://linkedin.com/in/linkedinprofile">
+                    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24ZM16.9605 19.8778H11.5216V36.2196H16.9605V19.8778ZM17.3188 14.8227C17.2835 13.2204 16.1377 12 14.277 12C12.4164 12 11.2 13.2204 11.2 14.8227C11.2 16.3918 12.3805 17.6473 14.2064 17.6473H14.2412C16.1377 17.6473 17.3188 16.3918 17.3188 14.8227ZM36.5754 26.8497C36.5754 21.8303 33.8922 19.4941 30.3131 19.4941C27.4254 19.4941 26.1326 21.0802 25.4107 22.1929V19.8783H19.9711C20.0428 21.4117 19.9711 36.22 19.9711 36.22H25.4107V27.0934C25.4107 26.605 25.446 26.1178 25.5898 25.7681C25.9829 24.7924 26.8779 23.7822 28.3805 23.7822C30.3494 23.7822 31.1365 25.2807 31.1365 27.4767V36.2196H36.5752L36.5754 26.8497Z" />
-                      </svg>
-                    </a>
-                    <a class="btn ghost" href="https://github.com/github_profile" target="_blank" rel="noopener noreferrer">
-                      <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    </svg>
+                </a>
+                <a rel="noopener noreferrer" href="https://github.com/github_profile">
+                    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M24.0432 0.179932C10.8147 0.179932 0.0876465 11.0878 0.0876465 24.5445C0.0876465 35.3096 6.95165 44.4426 16.4699 47.6643C17.6671 47.8899 18.1067 47.1358 18.1067 46.4922C18.1067 45.9112 18.0845 43.9919 18.0742 41.956C11.4097 43.4299 10.0034 39.0812 10.0034 39.0812C8.9137 36.265 7.34358 35.5161 7.34358 35.5161C5.17009 34.0039 7.50742 34.035 7.50742 34.035C9.91297 34.2065 11.1796 36.5458 11.1796 36.5458C13.3162 40.2707 16.7837 39.1938 18.1507 38.5712C18.3657 36.9969 18.9866 35.9212 19.6716 35.3132C14.3508 34.6971 8.7574 32.6079 8.7574 23.2719C8.7574 20.6118 9.6932 18.4383 11.2256 16.732C10.9769 16.1179 10.1569 13.6402 11.4577 10.2841C11.4577 10.2841 13.4693 9.62928 18.0472 12.7816C19.9581 12.2418 22.0074 11.971 24.0432 11.9618C26.0791 11.971 28.13 12.2418 30.0444 12.7816C34.6167 9.62928 36.6256 10.2841 36.6256 10.2841C37.9295 13.6402 37.1091 16.1179 36.8604 16.732C38.3964 18.4383 39.3259 20.6118 39.3259 23.2719C39.3259 32.6301 33.7218 34.6906 28.3874 35.2938C29.2467 36.0499 30.0123 37.5327 30.0123 39.8059C30.0123 43.0655 29.9845 45.6893 29.9845 46.4922C29.9845 47.1406 30.4157 47.9003 31.63 47.6611C41.1431 44.4357 47.9984 35.3059 47.9984 24.5445C47.9984 11.0878 37.273 0.179932 24.0432 0.179932Z" />
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.16084 35.1623C9.10808 35.2837 8.92084 35.3196 8.75026 35.2365C8.57651 35.157 8.47892 34.992 8.53525 34.8706C8.58682 34.7459 8.77446 34.7116 8.94781 34.7943C9.12196 34.8742 9.22113 35.0408 9.16084 35.1623Z" />
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M10.1312 36.263C10.0169 36.3707 9.79356 36.3207 9.64203 36.1504C9.48533 35.9805 9.45598 35.7534 9.57181 35.644C9.68963 35.5363 9.90622 35.5867 10.0633 35.7566C10.22 35.9285 10.2506 36.154 10.1312 36.263Z" />
@@ -299,21 +263,20 @@
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1548 39.8091C14.0969 39.9999 13.8275 40.0867 13.5562 40.0056C13.2853 39.9221 13.1079 39.6985 13.1627 39.5057C13.219 39.3136 13.4896 39.2232 13.7629 39.31C14.0334 39.3931 14.2112 39.615 14.1548 39.8091Z" />
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M16.1153 39.9552C16.122 40.1561 15.8919 40.3227 15.6071 40.3259C15.3207 40.3328 15.089 40.1702 15.0859 39.9725C15.0859 39.7696 15.3108 39.6045 15.5972 39.5997C15.882 39.594 16.1153 39.7554 16.1153 39.9552Z" />
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M17.9397 39.6392C17.9738 39.8353 17.7758 40.0367 17.493 40.0899C17.2149 40.142 16.9575 40.0209 16.9222 39.8264C16.8876 39.6255 17.0892 39.4242 17.3669 39.3721C17.6501 39.3221 17.9036 39.4399 17.9397 39.6392Z" />
-                      </svg>
-                    </a>
-                    <a class="btn ghost" href="https://instagram.com/instagram_profile" target="_blank" rel="noopener noreferrer">
-                      <svg width="100%" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    </svg>
+                </a>
+                <a rel="noopener noreferrer" href="https://instagram.com/instagram_profile">
+                    <svg width="100%" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                         <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-                      </svg>
-                    </a>
-                </div>
+                    </svg>
+                </a>
             </div>
         </section>
     </main>
-
+    
     <footer class="wrap footer">
-        <span>© <span id="year">2026</span> GamesByPipo </span>
-        <a href="#top">Back to top ↑</a>
+        <span>© 2026 GamesByPipo</span>
+        <a rel="noopener noreferrer" href="#top">Back to top ↑</a>
     </footer>
 </body>
 </html>

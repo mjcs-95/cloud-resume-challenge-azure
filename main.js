@@ -1,104 +1,29 @@
-const root = document.documentElement;
-const mq = matchMedia("(prefers-color-scheme: dark)");
-const themeBtn = document.querySelector("#theme");
-
-const nextTheme = () => (root.dataset.theme || (mq.matches ? "dark" : "light")) === "dark"
-    ? "light" : "dark";
-
-function syncThemeButton() {
-    const next = nextTheme();
-    themeBtn.textContent = next === "dark" ? "Dark" : "Light";
-    themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+const reveal = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
+  reveal.forEach(el => observer.observe(el));
+} else reveal.forEach(el => el.classList.add('visible'));
+const buttons = [...document.querySelectorAll('[data-category]')];
+const groups = [...document.querySelectorAll('[data-group]')];
+let current = 'games'; let transitionTimer; let autoTimer; let pending;
+function selectCategory(next) {
+  if (pending) {
+    clearTimeout(transitionTimer);
+    groups.forEach(group => { group.hidden = group.dataset.group !== current; group.classList.remove('leaving', 'entering'); });
+    pending = null;
+  }
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === next)));
+  if (next === current) return;
+  const outgoing = groups.find(group => group.dataset.group === current);
+  const incoming = groups.find(group => group.dataset.group === next);
+  pending = next;
+  outgoing.classList.add('leaving');
+  const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280;
+  transitionTimer = setTimeout(() => { outgoing.hidden = true; outgoing.classList.remove('leaving'); incoming.hidden = false; incoming.classList.remove('entering'); void incoming.offsetWidth; incoming.classList.add('entering'); current = next; pending = null; }, delay);
 }
-
-themeBtn.addEventListener("click", () => {
-    root.dataset.theme = nextTheme();
-    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-    syncThemeButton();
-});
-mq.addEventListener("change", syncThemeButton);
-syncThemeButton();
-
-const menu = document.querySelector("#menu");
-const nav = document.querySelector("#nav");
-
-function setMenu(open) {
-    nav.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", String(open));
-}
-
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", event => {
-    if (event.target.closest("a")) setMenu(false);
-});
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
-        setMenu(false);
-        menu.focus({ preventScroll: true });
-    }
-});
-
-/* Active section */
-const links = nav.querySelectorAll('a[href^="#"]');
-const observer = new IntersectionObserver(entries => {
-    const active = entries.findLast(entry => entry.isIntersecting);
-    if (!active) return;
-    links.forEach(link => {
-        if (link.hash === `#${active.target.id}`) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-    });
-}, { rootMargin: "-40% 0px -55% 0px" });
-links.forEach(link => {
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) observer.observe(section);
-});
-
-/* Project filters */
-const filters = document.querySelector(".filter");
-const buttons = filters.querySelectorAll("button");
-const cards = document.querySelectorAll("#work .card");
-filters.addEventListener("click", event => {
-    const filter = event.target.closest("button[data-filter]")?.dataset.filter;
-    if (!filter) return;
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
-    cards.forEach(card => card.hidden = filter !== "all" && card.dataset.category !== filter);
-});
-
-document.querySelector("#year").textContent = new Date().getFullYear();
-
-/* Scroll reveal */
-function initScrollReveal() {
-    if (
-        !("IntersectionObserver" in window) ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-        return;
-    }
-
-    const elements = document.querySelectorAll("[data-reveal]");
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(({ target, isIntersecting }) => {
-            if (!isIntersecting) return;
-
-            target.classList.add("visible");
-            observer.unobserve(target);
-        });
-    }, {
-        threshold: 0.1
-    });
-
-    elements.forEach(element => {
-        const animation = element.dataset.reveal;
-
-        element.classList.add("reveal");
-
-        if (animation) {
-            element.classList.add(`reveal-${animation}`);
-        }
-
-        observer.observe(element);
-    });
-}
-
-initScrollReveal();
+buttons.forEach(button => button.addEventListener('click', () => { clearTimeout(autoTimer); selectCategory(button.dataset.category); }));
+autoTimer = setTimeout(() => selectCategory('software'), 1000);
+const theme = document.querySelector('#theme');
+function applyTheme(light) { document.body.classList.toggle('light', light); theme.textContent = light ? 'Dark' : 'Light'; theme.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); }
+try { applyTheme(localStorage.getItem('theme') === 'light'); } catch { }
+theme.addEventListener('click', () => { const light = !document.body.classList.contains('light'); applyTheme(light); try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { } });
