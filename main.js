@@ -1,75 +1,67 @@
 const root = document.documentElement;
 const mq = matchMedia("(prefers-color-scheme: dark)");
-
-/* Theme: follows the system until the visitor picks one */
 const themeBtn = document.querySelector("#theme");
-const currentTheme = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+
+const nextTheme = () => (root.dataset.theme || (mq.matches ? "dark" : "light")) === "dark"
+    ? "light" : "dark";
 
 function syncThemeButton() {
-    const next = currentTheme() === "dark" ? "light" : "dark";
+    const next = nextTheme();
     themeBtn.textContent = next === "dark" ? "Dark" : "Light";
     themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
 }
 
 themeBtn.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-        localStorage.setItem("theme", next);
-    } catch {}
+    root.dataset.theme = nextTheme();
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
     syncThemeButton();
 });
 mq.addEventListener("change", syncThemeButton);
 syncThemeButton();
 
-/* Mobile menu */
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
 
-function closeMenu() {
-    nav.classList.remove("open");
-    menu.setAttribute("aria-expanded", "false");
+function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
 }
 
-menu.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menu.setAttribute("aria-expanded", String(open));
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
 });
-nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeMenu();
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        menu.focus({ preventScroll: true });
+    }
 });
 
-const links = [...nav.querySelectorAll('a[href^="#"]')];
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            links.forEach((a) => {
-                const active = a.getAttribute("href") === `#${entry.target.id}`;
-                if (active) a.setAttribute("aria-current", "true");
-                else a.removeAttribute("aria-current");
-            });
-        });
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-);
-links.forEach((a) => {
-    const section = document.querySelector(a.getAttribute("href"));
+/* Active section */
+const links = nav.querySelectorAll('a[href^="#"]');
+const observer = new IntersectionObserver(entries => {
+    const active = entries.findLast(entry => entry.isIntersecting);
+    if (!active) return;
+    links.forEach(link => {
+        if (link.hash === `#${active.target.id}`) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+    });
+}, { rootMargin: "-40% 0px -55% 0px" });
+links.forEach(link => {
+    const section = document.getElementById(link.hash.slice(1));
     if (section) observer.observe(section);
 });
 
+/* Project filters */
+const filters = document.querySelector(".filter");
+const buttons = filters.querySelectorAll("button");
+const cards = document.querySelectorAll("#work .card");
+filters.addEventListener("click", event => {
+    const filter = event.target.closest("button[data-filter]")?.dataset.filter;
+    if (!filter) return;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+    cards.forEach(card => card.hidden = filter !== "all" && card.dataset.category !== filter);
+});
+
 document.querySelector("#year").textContent = new Date().getFullYear();
-
-const filterButtons = document.querySelectorAll(".filter button");
-const projectCards = document.querySelectorAll("#work .card");
-
-filterButtons.forEach((btn) =>
-    btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        projectCards.forEach((card) => {
-            card.hidden = filter !== "all" && card.dataset.category !== filter;
-        });
-    })
-);
