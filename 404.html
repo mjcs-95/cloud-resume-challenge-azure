@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#512BD4">
+    <title>404 | Page not found</title>
+    <script>
+        try {
+            const theme = localStorage.getItem("theme");
+            if (theme === "light" || theme === "dark") {
+                document.documentElement.dataset.theme = theme;
+            }
+        } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        .error-page {
+            flex: 1;
+            display: grid;
+            align-content: center;
+        }
+        .error-page .hero {
+            padding-block: clamp(48px, 9vw, 100px);
+        }
+        .error-page .error-code {
+            color: var(--accent);
+            font: 500 13px var(--mono);
+            letter-spacing: .08em;
+            margin: 0 0 20px;
+        }
+        .error-page .secondary {
+            border: 1px solid var(--line);
+            color: var(--text);
+        }
+        .error-note {
+            font: 12px/1.6 var(--mono);
+            color: var(--muted);
+            margin: 36px 0 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .error-page .hero {
+                animation: error-enter 600ms cubic-bezier(.22, 1, .36, 1) both;
+            }
+            @keyframes error-enter {
+                from { opacity: 0; transform: translateY(16px); }
+                to { opacity: 1; transform: none; }
+            }
+        }
+    </style>
+</head>
+<body data-focus="test">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+        <div class="wrap bar">
+            <a class="brand" href="index.html">anon<span>.</span>dev</a>
+            <button class="theme" id="theme" type="button" hidden>Theme</button>
+        </div>
+    </header>
+    <main class="error-page wrap" id="main">
+        <section class="hero" aria-labelledby="error-title">
+            <p class="error-code">HTTP 404 / NOT FOUND</p>
+            <h1 id="error-title">Reliable systems.<br><strong>Missing</strong> page.</h1>
+            <p class="lead">Even reliable systems have edge cases. The page you're looking for may have moved, been removed, or never existed.</p>
+            <div class="hero-actions">
+                <a class="btn primary" href="index.html">← Back to homepage</a>
+                <a class="btn secondary" href="index.html#work">Explore my work</a>
+            </div>
+            <p class="error-note"> Exception handled. No further action required.</p>
+        </section>
+    </main>
+    <footer class="wrap footer">
+        <span>© <span id="year">2026</span> GamesByPipo</span>
+        <a href="/#contact">Get in touch ↗</a>
+    </footer>
+    <script>
+        const root = document.documentElement;
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        const themeBtn = document.querySelector("#theme");
+        const nextTheme = () =>
+            (root.dataset.theme || (mq.matches ? "dark" : "light")) === "dark" ? "light" : "dark";
+
+        function syncThemeButton() {
+            const next = nextTheme();
+            themeBtn.textContent = next === "dark" ? "Dark" : "Light";
+            themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+        }
+
+        themeBtn.addEventListener("click", () => {
+            root.dataset.theme = nextTheme();
+            try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+            syncThemeButton();
+        });
+        mq.addEventListener("change", syncThemeButton);
+        syncThemeButton();
+        themeBtn.hidden = false;
+        document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
