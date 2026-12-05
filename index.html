@@ -68,37 +68,61 @@
                 <div class="switcher" role="group" aria-label="Project category">
                     <button type="button" data-category="games" aria-pressed="true">Games <span>03</span></button>
                     <button type="button" data-category="software" aria-pressed="false">Software <span>02</span></button></div>
-                <div class="project-stage">
+                <div class="project-stage" role="region" aria-label="Project carousel">
+                    <div class="carousel-viewport">
                     <div class="project-group" data-group="games">
-                        <article class="project"><img src="images/flip_rush.webp" alt="Flip Rush game screenshot">
-                            <div>
-                                <p class="project-meta" >UNITY · C# · HLSL</p>
-                                <h3><a rel="noopener noreferrer" href="https://www.youtube.com/@youtube_channel">Flip Rush</a></h3>
-                                <p>Procedural Android game with online leaderboards and custom shaders.</p>
-                                <span class="status" data-status="prerelease">PRE-RELEASE</span>
-                            </div>
-                        </article>
-                        <article class="project">
-                            <img src="images/mathgrid_challenge.webp" alt="MathGrid Challenge game screenshot">
-                            <div>
-                                <p class="project-meta">GODOT · GDSCRIPT</p>
-                                <h3><a rel="noopener noreferrer" href="https://itch_io_profile.itch.io/mathgrid-challenge">MathGrid Challenge</a>
-                                </h3>
-                                <p>Browser-based arithmetic puzzle game.</p>
-                                <span class="status" data-status="published">PUBLISHED</span>
-                            </div>
-                        </article>
-                        <article class="project"><img src="images/maze_generator.webp" alt="Generated maze">
-                            <div>
-                                <p class="project-meta">UNITY · C#</p>
-                                <h3><a rel="noopener noreferrer" href="https://github.com/github_profile/MazeGenerator/">Maze Generator</a></h3>
-                                <p>Procedural maze generation using graph algorithms.</p>
-                                <span class="status" data-status="published">OPEN SOURCE</span>
-                            </div>
-                        </article>
+
+                        <a class="project-link"
+                        href="https://www.youtube.com/@youtube_channel"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                            <article class="project">
+                                <img src="images/flip_rush.webp" alt="Flip Rush game screenshot">
+                                <div>
+                                    <p class="project-meta">UNITY · C# · HLSL</p>
+                                    <h3>Flip Rush</h3>
+                                    <p>Procedural Android game with online leaderboards and custom shaders.</p>
+                                    <span class="status" data-status="prerelease">PRE-RELEASE</span>
+                                </div>
+                            </article>
+                        </a>
+
+                        <a class="project-link"
+                        href="https://itch_io_profile.itch.io/mathgrid-challenge"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                            <article class="project">
+                                <img src="images/mathgrid_challenge.webp" alt="MathGrid Challenge game screenshot">
+                                <div>
+                                    <p class="project-meta">GODOT · GDSCRIPT</p>
+                                    <h3>MathGrid Challenge</h3>
+                                    <p>Browser-based arithmetic puzzle game.</p>
+                                    <span class="status" data-status="published">PUBLISHED</span>
+                                </div>
+                            </article>
+                        </a>
+
+                        <a class="project-link"
+                        href="https://github.com/github_profile/MazeGenerator/"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                            <article class="project">
+                                <img src="images/maze_generator.webp" alt="Generated maze">
+                                <div>
+                                    <p class="project-meta">UNITY · C#</p>
+                                    <h3>Maze Generator</h3>
+                                    <p>Procedural maze generation using graph algorithms.</p>
+                                    <span class="status" data-status="published">OPEN SOURCE</span>
+                                </div>
+                            </article>
+                        </a>
+
                     </div>
+
                     <div class="project-group" data-group="software" hidden>
-                        <article class="project"><img src="images/certprep.webp" alt="CertPrep application screenshot">
+
+                        <article class="project">
+                            <img src="images/certprep.webp" alt="CertPrep application screenshot">
                             <div>
                                 <p class="project-meta">C# · BLAZOR · AZURE</p>
                                 <h3>CertPrep</h3>
@@ -106,7 +130,9 @@
                                 <span class="status" data-status="development">IN DEVELOPMENT</span>
                             </div>
                         </article>
-                        <article class="project"><img src="images/pimal_blueprint.webp" alt="PIMAL project blueprint">
+
+                        <article class="project">
+                            <img src="images/pimal_blueprint.webp" alt="PIMAL project blueprint">
                             <div>
                                 <p class="project-meta">C# · MAUI</p>
                                 <h3>PIMAL</h3>
@@ -114,9 +140,21 @@
                                 <span class="status muted" data-status="paused">ON HOLD</span>
                             </div>
                         </article>
+
+                    </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous project">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <div class="carousel-indicators" role="group" aria-label="Select project"></div>
+                        <button class="carousel-arrow carousel-next" type="button" aria-label="Next project">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-status"><span class="carousel-position"></span><button class="carousel-play" type="button" aria-label="Pause automatic project rotation">Pause</button></div>
                     </div>
                 </div>
-                <div class="panel-footer">A selection of things I’ve built <span>✳</span></div>
+                <div class="panel-footer">A selection of things I've built <span>✳</span></div>
             </aside>
         </div>
         
@@ -181,7 +219,7 @@
                     <div class="stack-group">
                         <h4>BACKEND & APPLICATIONS</h4>
                         <div class="tags">
-                            <span>C#</span><span>.NET 8–10</span><span>EF Core</span><span>Blazor</span>
+                            <span>C#</span><span>.NET 8-10</span><span>EF Core</span><span>Blazor</span>
                         </div>
                     </div>
                     <div class="stack-group">

@@ -271,9 +271,7 @@ h2 em {
     margin-left: 3px
 }
 
-.project-stage {
-    min-height: 360px
-}
+
 
 .project-group {
     transition: opacity .28s ease, transform .28s ease
@@ -301,20 +299,20 @@ h2 em {
 }
 
 .project {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     padding: 17px 0;
-    border-bottom: 1px solid var(--line);
-    min-height: 120px
+    min-height: 100%;
 }
 
 .project img {
-    width: 120px;
-    height: 88px;
-    object-fit: cover;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     border-radius: 5px;
-    background: var(--surface2)
+    background: var(--surface2);
 }
 
 .project-meta {
@@ -584,6 +582,18 @@ h2 em {
     --status-color: #a78bfa;
 }
 
+.project-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.project-link:hover h3,
+.project-link:focus-visible h3 {
+    color: var(--accent);
+}
+
 @media(max-width:900px) {
     .wrap {
         width: min(100% - 40px, 720px)
@@ -653,19 +663,11 @@ h2 em {
         padding: 22px 20px 16px
     }
 
-    .project {
-        grid-template-columns: 85px 1fr;
-        gap: 12px
-    }
 
-    .project img {
-        width: 85px;
-        height: 78px
-    }
 
-    .project-stage {
-        min-height: 360px
-    }
+
+
+    
 
     .section-title {
         align-items: start;
@@ -710,3 +712,64 @@ h2 em {
         transform: none
     }
 }
+/* Project carousel */
+.project-panel, .project-stage, .carousel-viewport {
+    min-width: 0;
+}
+.carousel-viewport {
+    overflow: hidden;
+}
+.project-group {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+.project-group::-webkit-scrollbar { display: none; }
+.project-group[hidden] { display: none; }
+.project-group > .project,
+.project-group > .project-link {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+.project-link .project { height: 100%; }
+.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.carousel-controls {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--line);
+}
+.carousel-arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+}
+.carousel-arrow:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.carousel-arrow:disabled { opacity: .3; cursor: default; }
+.carousel-indicators { display: flex; justify-content: center; align-items: center; gap: 4px; }
+.carousel-dot { display: grid; place-items: center; width: 28px; height: 32px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 10px; background: var(--muted); opacity: .5; transition: width .2s, opacity .2s; }
+.carousel-dot[aria-current="true"]::before { width: 22px; background: var(--accent); opacity: 1; }
+.carousel-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.carousel-position { grid-column: 1 / -1; text-align: center; color: var(--muted); font: .67rem 'JetBrains Mono', monospace; }
+
+/* Global carousel playback controls */
+.carousel-status { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.carousel-play { color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; cursor: pointer; font-size: .72rem; }
+.carousel-play:hover { color: var(--accent); border-color: var(--accent); }
+.carousel-dot { min-width: 20px; width: clamp(20px, 4vw, 28px); }
