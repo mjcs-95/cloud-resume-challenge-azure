@@ -131,15 +131,12 @@ nav a:hover,
 .date,
 .subhead span,
 .stack-group h4,
-.status {
+.status,
+.hero-bottom {
     font-family: 'JetBrains Mono', monospace;
     font-size: .72rem;
     font-weight: 500;
-    letter-spacing: .07em;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--accent)
+    letter-spacing: .07em
 }
 
 .eyebrow {
@@ -156,17 +153,26 @@ nav a:hover,
     margin-right: 9px
 }
 
+.hero {
+    container-type: inline-size
+}
+
 .hero h1 {
-    font: 400 clamp(3rem, 5.1vw, 5.5rem)/1.07 Fraunces, serif;
+    font: 400 clamp(2rem, 5.1vw, 4rem)/1.07 Fraunces, serif;
+    font-size: clamp(1.9rem, 9.4cqw, 5.5rem);
     letter-spacing: -.045em;
-    margin: 0;
-    max-width: 740px
+    white-space: nowrap;
+    margin: 0
 }
 
 .hero h1 em,
 h2 em {
     font-weight: 400;
     color: var(--accent)
+}
+
+.hero h1 em {
+    padding-right: .08em
 }
 
 .intro {
@@ -200,6 +206,16 @@ h2 em {
 
 .text-link {
     font-size: .85rem;
+    color: var(--muted)
+}
+
+.hero-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 100px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
     color: var(--muted)
 }
 
@@ -290,6 +306,11 @@ h2 em {
     line-height: 1.5;
     color: var(--muted);
     margin: 0 0 5px
+}
+
+.status {
+    font-size: .72rem;
+    color: var(--accent)
 }
 
 .status.muted {
@@ -464,6 +485,14 @@ h2 em {
     transform: none
 }
 
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+
+}
+
 .status:before {
     content: "";
     width: 8px;
@@ -523,6 +552,10 @@ h2 em {
         padding-top: 10px
     }
 
+    .hero-bottom {
+        margin-top: 50px
+    }
+
     .career-grid {
         grid-template-columns: 1fr;
         gap: 50px
@@ -553,16 +586,8 @@ h2 em {
         font-size: .7rem
     }
 
-    nav a:nth-child(3) {
-        display: none
-    }
-
     .theme {
         padding: .3rem .5rem
-    }
-
-    .hero h1 {
-        font-size: 3rem
     }
 
     .project-panel {
@@ -593,6 +618,10 @@ h2 em {
         padding: 9px 10px
     }
 
+    .hero-bottom {
+        gap: 10px;
+        font-size: .58rem
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -660,10 +689,11 @@ h2 em {
 .carousel-arrow:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
 .carousel-arrow:disabled { opacity: .3; cursor: default; }
 .carousel-indicators { display: flex; justify-content: center; align-items: center; gap: 4px; }
-.carousel-dot { display: grid; place-items: center; width: 28px; height: 32px; border: 0; padding: 0; background: transparent; cursor: pointer; min-width: 20px; width: clamp(20px, 4vw, 28px); }
+.carousel-dot { display: grid; place-items: center; width: 28px; height: 32px; border: 0; padding: 0; background: transparent; cursor: pointer; }
 .carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 10px; background: var(--muted); opacity: .5; transition: width .2s, opacity .2s; }
 .carousel-dot[aria-current="true"]::before { width: 22px; background: var(--accent); opacity: 1; }
 .carousel-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.carousel-dot { min-width: 20px; width: clamp(20px, 4vw, 28px); }
 
 /* Project links */
 .project-cta {
