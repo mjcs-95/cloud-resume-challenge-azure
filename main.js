@@ -1,5 +1,3 @@
-const CAROUSEL_INTERVAL_MS = 5000;
-
 // ============================================================
 // Scroll reveal
 // ============================================================
@@ -22,385 +20,88 @@ if ('IntersectionObserver' in window) {
 }
 
 // ============================================================
-// Carousel configuration
+// Project carousel
 // ============================================================
 
-const buttons = [...document.querySelectorAll('[data-category]')];
+const tabs = [...document.querySelectorAll('[data-category]')];
 const groups = [...document.querySelectorAll('[data-group]')];
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
 const stage = document.querySelector('.project-stage');
 const prev = stage.querySelector('.carousel-prev');
 const next = stage.querySelector('.carousel-next');
-const indicators = stage.querySelector('.carousel-indicators');
-const position = stage.querySelector('.carousel-position');
-const play = stage.querySelector('.carousel-play');
+const dotsBox = stage.querySelector('.carousel-indicators');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const slides = groups.flatMap(group =>
-    [...group.children].map((item, index) => ({
-        group,
-        index,
-        item
-    }))
-);
+let group = groups.find(g => !g.hidden) || groups[0];
+let active = 0;
+let lastWidth = 0;
 
-const indexes = new Map(groups.map(group => [group, 0]));
+const count = () => group.children.length;
+const currentIndex = () => Math.round(group.scrollLeft / (group.clientWidth || 1));
 
-let current = 'games';
-let playing = !reducedMotion.matches;
-
-let transitionTimer = null;
-let autoTimer = null;
-let scrollTimer = null;
-
-let pending = null;
-let targetIndex = null;
-
-// ============================================================
-// Carousel utilities
-// ============================================================
-
-function activeGroup() {
-    return groups.find(group => group.dataset.group === current);
+function goTo(index, smooth = true) {
+    active = Math.max(0, Math.min(index, count() - 1));
+    group.scrollTo({
+        left: active * group.clientWidth,
+        behavior: smooth && !reduced.matches ? 'smooth' : 'instant'
+    });
+    updateControls(active);
 }
-
-function clamp(index, group) {
-    return Math.max(
-        0,
-        Math.min(index, group.children.length - 1)
-    );
-}
-
-function visibleIndex(group) {
-    return clamp(
-        Math.round(group.scrollLeft / (group.clientWidth || 1)),
-        group
-    );
-}
-
-// ============================================================
-// Carousel controls
-// ============================================================
 
 function updateControls(index) {
-    const group = activeGroup();
-
-    const globalIndex = slides.findIndex(slide =>
-        slide.group === group && slide.index === index
-    );
-
-    prev.disabled = next.disabled =
-        slides.length <= 1 || pending !== null;
-
-    [...indicators.children].forEach((dot, i) => {
-        if (i === globalIndex) {
-            dot.setAttribute('aria-current', 'true');
-        } else {
-            dot.removeAttribute('aria-current');
-        }
-
-        dot.disabled = pending !== null;
+    prev.disabled = index === 0;
+    next.disabled = index === count() - 1;
+    [...dotsBox.children].forEach((dot, n) => {
+        if (n === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
     });
-
-    const label = `${globalIndex + 1} / ${slides.length}`;
-
-    if (position.textContent !== label) {
-        position.textContent = label;
-    }
 }
 
-function buildIndicators() {
-    indicators.replaceChildren();
-
-    slides.forEach(({ group, index, item }) => {
+function buildDots() {
+    dotsBox.replaceChildren(...[...group.children].map((slide, n) => {
         const dot = document.createElement('button');
-
         dot.type = 'button';
         dot.className = 'carousel-dot';
-
-        dot.setAttribute(
-            'aria-label',
-            `Show ${item.querySelector('h3').textContent}`
-        );
-
-        dot.addEventListener('click', () => {
-            showSlide(group, index);
-            restartAuto();
-        });
-
-        indicators.append(dot);
-    });
-
-    goTo(indexes.get(activeGroup()), false);
+        dot.setAttribute('aria-label', `Show ${slide.querySelector('h3').textContent}`);
+        dot.addEventListener('click', () => goTo(n));
+        return dot;
+    }));
 }
 
-// ============================================================
-// Carousel navigation
-// ============================================================
-
-function goTo(index, animate = true) {
-    const group = activeGroup();
-
-    index = clamp(index, group);
-
-    targetIndex = index;
-    indexes.set(group, index);
-
-    group.scrollTo({
-        left: index * group.clientWidth,
-        behavior: animate && !reducedMotion.matches
-            ? 'smooth'
-            : 'instant'
-    });
-
-    updateControls(index);
+function selectCategory(category) {
+    group = groups.find(g => g.dataset.group === category);
+    groups.forEach(g => (g.hidden = g !== group));
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.category === category)));
+    buildDots();
+    lastWidth = group.clientWidth;
+    goTo(0, false);
 }
 
-function showSlide(group, index) {
-    if (pending) return;
-
-    if (group === activeGroup()) {
-        goTo(index);
-    } else {
-        selectCategory(group.dataset.group, index);
-    }
-}
-
-function navigate(direction) {
-    if (pending || !slides.length) return;
-
-    const group = activeGroup();
-    const index = targetIndex ?? visibleIndex(group);
-
-    const globalIndex = slides.findIndex(slide =>
-        slide.group === group && slide.index === index
-    );
-
-    const destinationIndex =
-        (globalIndex + direction + slides.length) % slides.length;
-
-    const destination = slides[destinationIndex];
-
-    showSlide(destination.group, destination.index);
-}
-
-function manualNavigate(direction) {
-    navigate(direction);
-    restartAuto();
-}
-
-// ============================================================
-// Automatic playback
-// ============================================================
-
-function stopAuto() {
-    clearTimeout(autoTimer);
-    autoTimer = null;
-}
-
-function restartAuto() {
-    stopAuto();
-
-    if (!playing || slides.length <= 1 || pending) return;
-
-    autoTimer = setTimeout(() => {
-        autoTimer = null;
-
-        navigate(1);
-        restartAuto();
-
-    }, CAROUSEL_INTERVAL_MS);
-}
-
-function updatePlay() {
-    play.textContent = playing ? 'Pause' : 'Play';
-
-    play.setAttribute(
-        'aria-label',
-        playing
-            ? 'Pause automatic project rotation'
-            : 'Start automatic project rotation'
-    );
-
-    restartAuto();
-}
-
-// ============================================================
-// Playback and navigation events
-// ============================================================
-
-play.addEventListener('click', () => {
-    playing = !playing;
-    updatePlay();
+tabs.forEach(tab => {
+    const tabGroup = groups.find(g => g.dataset.group === tab.dataset.category);
+    tab.querySelector('span').textContent = String(tabGroup.children.length).padStart(2, '0');
+    tab.addEventListener('click', () => selectCategory(tab.dataset.category));
 });
 
-prev.addEventListener('click', () => {
-    manualNavigate(-1);
-});
+groups.forEach(g => g.addEventListener('scroll', () => {
+    // Ignore scroll events caused by a width change; the resize observer re-aligns instead
+    if (g !== group || g.clientWidth !== lastWidth) return;
+    active = currentIndex();
+    updateControls(active);
+}, { passive: true }));
 
-next.addEventListener('click', () => {
-    manualNavigate(1);
-});
-
-reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) {
-        playing = false;
-    }
-
-    updatePlay();
-});
-
-// ============================================================
-// Manual scrolling (touch and trackpad)
-// ============================================================
-
-groups.forEach(group => {
-    group.addEventListener('scroll', () => {
-        if (group !== activeGroup() || pending) return;
-
-        clearTimeout(scrollTimer);
-
-        scrollTimer = setTimeout(() => {
-            if (group !== activeGroup() || pending) return;
-
-            const index = visibleIndex(group);
-
-            const manualScroll =
-                targetIndex === null &&
-                indexes.get(group) !== index;
-
-            targetIndex = null;
-
-            indexes.set(group, index);
-            updateControls(index);
-
-            if (manualScroll) {
-                restartAuto();
-            }
-
-        }, 120);
-
-    }, { passive: true });
-
-    for (const event of ['pointerdown', 'wheel']) {
-        group.addEventListener(event, () => {
-            targetIndex = null;
-        }, { passive: true });
-    }
-});
-
-// ============================================================
-// Category navigation
-// ============================================================
-
-function selectCategory(category, destinationIndex = null) {
-    const incoming = groups.find(group =>
-        group.dataset.group === category
-    );
-
-    if (!incoming) return;
-
-    clearTimeout(transitionTimer);
-    clearTimeout(scrollTimer);
-
-    const outgoing = activeGroup();
-
-    groups.forEach(group => {
-        group.hidden = group !== outgoing;
-        group.classList.remove('leaving', 'entering');
-    });
-
-    pending = null;
-
-    buttons.forEach(button => {
-        button.setAttribute(
-            'aria-pressed',
-            String(button.dataset.category === category)
-        );
-    });
-
-    if (category === current) {
-        if (destinationIndex !== null) {
-            goTo(destinationIndex);
-        } else {
-            updateControls(
-                targetIndex ?? visibleIndex(outgoing)
-            );
-        }
-
-        restartAuto();
-        return;
-    }
-
-    indexes.set(
-        outgoing,
-        targetIndex ?? visibleIndex(outgoing)
-    );
-
-    pending = category;
-
-    stopAuto();
-    updateControls(indexes.get(outgoing));
-
-    outgoing.classList.add('leaving');
-
-    transitionTimer = setTimeout(() => {
-        outgoing.hidden = true;
-        outgoing.classList.remove('leaving');
-
-        incoming.hidden = false;
-
-        current = category;
-        pending = null;
-
-        goTo(
-            destinationIndex ?? indexes.get(incoming),
-            false
-        );
-
-        incoming.classList.add('entering');
-
-        restartAuto();
-
-    }, reducedMotion.matches ? 0 : 280);
-}
-
-buttons.forEach(button => {
-    button.addEventListener('click', () => {
-        selectCategory(button.dataset.category);
-    });
-});
-
-// ============================================================
-// Responsive carousel
-// ============================================================
-
-let previousWidth = activeGroup().clientWidth;
-
-function onResize() {
-    const width = activeGroup().clientWidth;
-
-    if (!width || width === previousWidth) return;
-
-    previousWidth = width;
-
-    if (!pending) {
-        goTo(indexes.get(activeGroup()), false);
-    }
-}
+prev.addEventListener('click', () => goTo(active - 1));
+next.addEventListener('click', () => goTo(active + 1));
 
 if ('ResizeObserver' in window) {
-    new ResizeObserver(onResize).observe(stage);
-} else {
-    window.addEventListener('resize', onResize);
+    new ResizeObserver(() => {
+        const width = group.clientWidth;
+        if (!width || width === lastWidth) return;
+        lastWidth = width;
+        goTo(active, false);
+    }).observe(stage);
 }
 
-// ============================================================
-// Carousel initialization
-// ============================================================
-
-buildIndicators();
-updatePlay();
+selectCategory(group.dataset.group);
 
 // ============================================================
 // Theme management
