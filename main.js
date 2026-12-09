@@ -104,6 +104,43 @@ if ('ResizeObserver' in window) {
 selectCategory(group.dataset.group);
 
 // ============================================================
+// Email (assembled at runtime; never written as one string in the source)
+// ============================================================
+
+// Fill in your address here. Keep it split in three parts.
+const EMAIL_USER = 'your.name';
+const EMAIL_DOMAIN = 'example';
+const EMAIL_TLD = 'com';
+
+const emailAddress = () => `${EMAIL_USER}@${EMAIL_DOMAIN}.${EMAIL_TLD}`;
+
+// The text is stored reversed in the DOM; CSS (direction: rtl + bidi-override) draws it forwards.
+document.querySelectorAll('[data-email-text]').forEach(el => {
+    el.textContent = [...emailAddress()].reverse().join('');
+});
+
+// The mailto: link only exists once a person interacts with the link.
+document.querySelectorAll('[data-email]').forEach(link => {
+    for (const type of ['pointerenter', 'focus', 'touchstart', 'click']) {
+        link.addEventListener(type, () => {
+            link.href = `mailto:${emailAddress()}`;
+        }, { once: true, passive: true });
+    }
+});
+
+// Selecting the reversed text would copy it backwards, so there is a copy button.
+document.querySelector('[data-email-copy]')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    try {
+        await navigator.clipboard.writeText(emailAddress());
+        button.textContent = 'Copied';
+    } catch {
+        window.prompt('Copy my email:', emailAddress());
+    }
+    setTimeout(() => (button.textContent = 'Copy'), 1800);
+});
+
+// ============================================================
 // Theme management
 // ============================================================
 

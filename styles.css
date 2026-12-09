@@ -735,3 +735,31 @@ h2 em {
     color: var(--muted);
     font-size: .8rem;
 }
+
+/* Email: the DOM holds the address reversed, the browser draws it forwards */
+.email-text {
+    display: inline-block;
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    user-select: none;
+}
+.email-link {
+    color: var(--accent);
+}
+.email-link:hover {
+    text-decoration: underline;
+}
+.copy-email {
+    margin-left: 6px;
+    padding: 2px 9px;
+    font-size: .72rem;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    cursor: pointer;
+}
+.copy-email:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
